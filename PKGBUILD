@@ -13,7 +13,7 @@ depends=(
   'tar'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('7b182aabfacdc5e0b494657f93353edd50578b4b4f5f4acd9a46dd05c06da324')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
