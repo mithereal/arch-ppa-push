@@ -4,7 +4,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc="Build, GPG-sign, and upload Debian/Ubuntu source packages to Launchpad PPAs from Arch Linux via rootless Podman"
 arch=('any')
-url="https://github.com"
+url="https://github.com/mithereal/arch-ppa-push"
 license=('MIT')
 depends=(
   'bash'
