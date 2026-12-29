@@ -1,0 +1,35 @@
+.TH ARCH-PPA-PUSH 1 "December 2026" "arch-ppa-push 0.1.0" "User Commands"
+.SH NAME
+arch-ppa-push \- build, GPG-sign, and upload Debian/Ubuntu source packages to Launchpad PPAs from Arch Linux
+.SH SYNOPSIS
+.B arch-ppa-push
+[\fIOPTIONS\fR] \fIppa:owner/ppa-name\fR
+.SH DESCRIPTION
+.B arch-ppa-push
+stages a Debian/Ubuntu source tree containing a \fIdebian/\fR directory, builds an unsigned source package inside an ephemeral rootless Ubuntu Podman container, signs the \fI.dsc\fR and \fI_source.changes\fR files with \fBdebsign\fR using your local OpenPGP key, and uploads the package to Launchpad via \fBdput\fR.
+.SH OPTIONS
+.TP
+.BR \-d ", " \-\-dir " \fIPATH\fR"
+Path to package repository containing \fIdebian/\fR (default: current working directory).
+.TP
+.BR \-k ", " \-\-key " \fIKEY_ID\fR"
+OpenPGP key ID, fingerprint, or email used for signing (default: parsed from \fIdebian/control\fR Maintainer).
+.TP
+.BR \-u ", " \-\-ubuntu " \fIRELEASE\fR"
+Ubuntu container release tag used for building (default: \fB24.04\fR).
+.TP
+.BR \-n ", " \-\-dry\-run
+Build and sign the source package locally without uploading via \fBdput\fR.
+.TP
+.BR \-o ", " \-\-out\-dir " \fIPATH\fR"
+Copy built \fI.dsc\fR and \fI_source.changes\fR files into \fIPATH\fR.
+.TP
+.BR \-h ", " \-\-help
+Display usage information and exit.
+.TP
+.BR \-v ", " \-\-version
+Display version information and exit.
+.SH AUTHOR
+mithereal
+.SH LICENSE
+MIT License

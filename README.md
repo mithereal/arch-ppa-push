@@ -41,6 +41,13 @@ arch-ppa-push -k 0123456789ABCDEF -d ./my-project -u 24.04 ppa:your-username/you
 arch-ppa-push --dry-run ppa:your-username/your-ppa
 ```
 
+## Uninstalling
+
+Remove the package cleanly with `pacman` or `yay` (no residual files or system configs are left behind):
+```bash
+yay -Rns arch-ppa-push
+```
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
